@@ -27,6 +27,9 @@ volatile uint32_t native_liuqin_gpu_stats[8];
 char native_liuqin_gpu_phase[64];
 char native_liuqin_gpu_log[2048];
 extern volatile uint32_t native_gpu_dcvs[15];
+// Adreno740 coherence toggles: storage lives in NativeAdrenoVm.cpp (io) and NativeAdrenoUserClient.cpp (owned).
+extern volatile uint32_t native_adreno_io_coherent;
+extern volatile uint32_t native_adreno_owned_coherent;
 // v8 thermal cap level from package/ThermalProbe.cpp ([1] GPU, 0..20); absent or 0 = no cap.
 extern volatile uint8_t native_thermal_cap[2] __attribute__((weak_import));
 extern volatile uint32_t native_hid_input_events[8] __attribute__((weak_import));
